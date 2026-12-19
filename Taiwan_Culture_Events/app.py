@@ -1,20 +1,14 @@
 # -*- coding: utf-8 -*-
-"""
-Spyder Editor
 
-This is a temporary script file.
-"""
 
 
 import streamlit as st
 
 import pandas as pd
 
+import json
 
-
-from database import get_events, create_database
-
-
+import os
 
 
 
@@ -29,8 +23,6 @@ st.set_page_config(
     layout="wide"
 
 )
-
-
 
 
 
@@ -56,47 +48,55 @@ st.divider()
 
 
 
+# 讀取 JSON 資料
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# 讀取資料
-
-create_database()
-
-
-
-events = get_events()
+DATA_FILE = os.path.join(BASE_DIR, "events.json")
 
 
 
+if os.path.exists(DATA_FILE):
 
+
+
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+
+        events = json.load(f)
+
+
+
+else:
+
+    events = []
+
+
+
+# 顯示活動
 
 if events:
 
 
 
-    df = pd.DataFrame(
+    df = pd.DataFrame(events)
 
-        events,
 
-        columns=[
 
-            "ID",
+    df = df.rename(columns={
 
-            "場館",
+        "museum": "場館",
 
-            "活動名稱",
+        "title": "活動名稱",
 
-            "活動介紹",
+        "description": "活動介紹",
 
-            "活動日期",
+        "date": "活動日期",
 
-            "地點",
+        "location": "地點",
 
-            "活動網址"
+        "url": "活動網址"
 
-        ]
-
-    )
+    })
 
 
 
@@ -148,7 +148,7 @@ if events:
 
         "選擇場館",
 
-        ["全部"] + list(df["場館"].unique())
+        ["全部"] + sorted(df["場館"].dropna().unique().tolist())
 
     )
 
@@ -198,6 +198,12 @@ if events:
 
 
 
+    if len(result) == 0:
+
+        st.info("找不到符合條件的活動。")
+
+
+
     for _, row in result.iterrows():
 
 
@@ -226,13 +232,15 @@ if events:
 
 
 
-            st.link_button(
+            if row["活動網址"]:
 
-                "前往官方活動頁面",
+                st.link_button(
 
-                row["活動網址"]
+                    "前往官方活動頁面",
 
-            )
+                    row["活動網址"]
+
+                )
 
 
 
@@ -240,4 +248,4 @@ else:
 
 
 
-    st.info("目前尚無活動資料，請先執行爬蟲。")
+    st.info("目前尚無活動資料，請稍後再試。")
