@@ -6,11 +6,12 @@ This is a temporary script file.
 """
 
 import sqlite3
+import os
 
-
-
-DB_NAME = "events.db"
-
+DB_NAME = os.path.join(
+    os.path.dirname(os.path.abspath(_file_)),
+    "events.db"
+)
 
 
 
