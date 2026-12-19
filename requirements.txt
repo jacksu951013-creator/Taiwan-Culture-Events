@@ -1,0 +1,10 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Sun Dec 20 00:22:13 2026
+
+@author: jacks
+"""
+
+streamlit
+pandas
+requests
