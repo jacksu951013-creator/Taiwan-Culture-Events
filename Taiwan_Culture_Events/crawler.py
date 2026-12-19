@@ -7,6 +7,8 @@ This is a temporary script file.
 
 
 import requests
+import json
+import os
 
 from database import create_database, save_event
 
@@ -211,6 +213,7 @@ def is_museum_event(event):
 def save_events(data):
 
     count = 0
+    export_data = []
 
 
 
@@ -290,25 +293,41 @@ def save_events(data):
 
 
 
-        save_event(
-
+save_event(
             museum,
-
             title,
-
             description,
-
             start_date,
-
             location,
-
             url
-
         )
 
-
+        export_data.append({
+            "museum": museum,
+            "title": title,
+            "description": description,
+            "date": start_date,
+            "location": location,
+            "url": url
+        })
 
         count += 1
+
+    # 輸出 JSON，提供網站讀取
+    output_path = os.path.join(
+        os.path.dirname(os.path.abspath(_file_)),
+        "events.json"
+    )
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(
+            export_data,
+            f,
+            ensure_ascii=False,
+            indent=2
+        )
+
+    print("活動資料已輸出至 events.json")
 
 
 
