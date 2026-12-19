@@ -302,16 +302,16 @@ save_event(
             url
         )
 
-        export_data.append({
-            "museum": museum,
-            "title": title,
-            "description": description,
-            "date": start_date,
-            "location": location,
-            "url": url
-        })
+export_data.append({
+    "museum": museum,
+    "title": title,
+    "description": description,
+    "date": start_date,
+    "location": location,
+    "url": url
+})
 
-        count += 1
+count += 1
 
     # 輸出 JSON，提供網站讀取
     output_path = os.path.join(
