@@ -315,7 +315,7 @@ def save_events(data):
 
     # 輸出 JSON，提供網站讀取
     output_path = os.path.join(
-        os.path.dirname(os.path.abspath(_file_)),
+        os.path.dirname(os.path.abspath(__file__)),
         "events.json"
     )
 
